@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MelhoresOfertas — Curadoria de Produtos Amazon</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF6B35;
+    --dark: #1A1A1A;
+    --cream: #FAF8F3;
+    --card-bg: #FFFFFF;
+    --muted: #6B6B6B;
+    --border: #E8E4DC;
+    --amazon-orange: #FF9900;
+    --amazon-dark: #131921;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--amazon-dark);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 40px;
+    gap: 20px;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: #FFFFFF;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .logo span {
+    color: var(--amazon-orange);
+  }
+
+  .search-bar {
+    flex: 1;
+    max-width: 560px;
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid var(--amazon-orange);
+  }
+
+  .search-bar input {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    background: #fff;
+    outline: none;
+  }
+
+  .search-bar button {
+    background: var(--amazon-orange);
+    border: none;
+    padding: 0 18px;
+    cursor: pointer;
+    font-size: 18px;
+  }
+
+  nav {
+    background: #232F3E;
+    padding: 8px 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+
+  nav a {
+    color: #CCCCCC;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    padding: 6px 14px;
+    border-radius: 4px;
+    white-space: nowrap;
+    transition: color 0.2s, background 0.2s;
+  }
+
+  nav a:hover, nav a.active {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #131921 0%, #232F3E 50%, #1A3A4A 100%);
+    padding: 60px 40px;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    min-height: 320px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(255,153,0,0.08);
+  }
+
+  .hero-text {
+    flex: 1;
+    max-width: 520px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--amazon-orange);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 900;
+    color: #FFFFFF;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--amazon-orange);
+  }
+
+  .hero p {
+    color: #AAAAAA;
+    font-size: 16px;
+    margin-bottom: 28px;
+    line-height: 1.7;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--amazon-orange);
+    color: #fff;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 15px;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+
+  .hero-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat strong {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--amazon-orange);
+  }
+
+  .hero-stat span {
+    font-size: 12px;
+    color: #888;
+  }
+
+  /* SECTION */
+  .section {
+    padding: 52px 40px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 14px;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  .section-header h2 span {
+    color: var(--orange);
+  }
+
+  .see-all {
+    color: var(--amazon-orange);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border-bottom: 1px solid var(--amazon-orange);
+  }
+
+  /* PRODUCT GRID */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .product-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+  }
+
+  .product-img {
+    width: 100%;
+    aspect-ratio: 1;
+    background: #F7F6F2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    position: relative;
+  }
+
+  .badge-deal {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #CC0C39;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  .badge-prime {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #00A8E1;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  .product-info {
+    padding: 14px 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .product-category {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+
+  .product-name {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--dark);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .stars {
+    color: var(--amazon-orange);
+    font-size: 13px;
+    letter-spacing: -1px;
+  }
+
+  .reviews-count {
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: 4px;
+  }
+
+  .price-block {
+    margin-top: 4px;
+  }
+
+  .price-original {
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  .price-current {
+    font-size: 22px;
+    font-weight: 700;
+    color: #B12704;
+  }
+
+  .price-installments {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .btn-amazon {
+    display: block;
+    margin: 12px 16px 16px;
+    background: var(--amazon-orange);
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+
+  .btn-amazon:hover { background: #E68A00; }
+
+  /* BANNER */
+  .banner-strip {
+    background: var(--amazon-dark);
+    padding: 32px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .banner-strip h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #fff;
+    max-width: 420px;
+  }
+
+  .banner-strip h3 span { color: var(--amazon-orange); }
+
+  .banner-strip p {
+    color: #AAA;
+    font-size: 14px;
+    margin-top: 6px;
+    max-width: 420px;
+  }
+
+  .btn-white {
+    display: inline-block;
+    background: #fff;
+    color: var(--amazon-dark);
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+  }
+
+  .btn-white:hover { opacity: 0.9; }
+
+  /* CATEGORIES */
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 14px;
+  }
+
+  .category-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 14px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--dark);
+    transition: border-color 0.2s, transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .category-card:hover {
+    border-color: var(--amazon-orange);
+    transform: translateY(-2px);
+  }
+
+  .category-icon { font-size: 36px; }
+  .category-name { font-size: 13px; font-weight: 500; }
+
+  /* DISCLOSURE */
+  .disclosure {
+    background: #FFF8E6;
+    border-top: 3px solid var(--amazon-orange);
+    padding: 20px 40px;
+    font-size: 12px;
+    color: #666;
+    line-height: 1.7;
+  }
+
+  .disclosure strong { color: var(--dark); }
+
+  /* FOOTER */
+  footer {
+    background: var(--amazon-dark);
+    color: #AAA;
+    padding: 40px;
+    text-align: center;
+  }
+
+  footer .logo { display: block; margin-bottom: 12px; font-size: 20px; }
+  footer p { font-size: 13px; line-height: 1.7; max-width: 600px; margin: 0 auto 16px; }
+  footer a { color: var(--amazon-orange); text-decoration: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .header-top { padding: 12px 16px; flex-wrap: wrap; }
+    .search-bar { max-width: 100%; order: 3; flex: 1 1 100%; }
+    nav { padding: 6px 16px; }
+    .hero { padding: 40px 16px; flex-direction: column; gap: 32px; }
+    .section { padding: 36px 16px; }
+    .banner-strip { flex-direction: column; padding: 28px 16px; text-align: center; }
+    .disclosure { padding: 16px; }
+    footer { padding: 28px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-top">
+    <a href="#" class="logo">Melhores<span>Ofertas</span></a>
+    <div class="search-bar">
+      <input type="text" placeholder="Buscar produtos na Amazon...">
+      <button>🔍</button>
+    </div>
+  </div>
+  <nav>
+    <a href="#" class="active">🏠 Início</a>
+    <a href="#eletronicos">📱 Eletrônicos</a>
+    <a href="#casa">🏠 Casa & Cozinha</a>
+    <a href="#moda">👗 Moda</a>
+    <a href="#esportes">⚽ Esportes</a>
+    <a href="#beleza">💄 Beleza</a>
+    <a href="#livros">📚 Livros</a>
+    <a href="#ofertas">🔥 Ofertas do Dia</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <span class="hero-badge">⭐ Curadoria especializada</span>
+    <h1>Os melhores produtos<br>com os <em>melhores preços</em></h1>
+    <p>Encontramos e selecionamos as melhores ofertas da Amazon para você. Economize tempo e dinheiro com nossa curadoria diária.</p>
+    <a href="#ofertas" class="hero-cta">Ver ofertas de hoje →</a>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>500+</strong><span>Produtos avaliados</span></div>
+      <div class="hero-stat"><strong>98%</strong><span>Satisfação</span></div>
+      <div class="hero-stat"><strong>Diário</strong><span>Atualizações</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIAS -->
+<section class="section" id="categorias">
+  <div class="section-header">
+    <h2>Explorar por <span>Categoria</span></h2>
+  </div>
+  <div class="categories-grid">
+    <a href="#eletronicos" class="category-card"><span class="category-icon">📱</span><span class="category-name">Eletrônicos</span></a>
+    <a href="#" class="category-card"><span class="category-icon">💻</span><span class="category-name">Informática</span></a>
+    <a href="#casa" class="category-card"><span class="category-icon">🏠</span><span class="category-name">Casa & Jardim</span></a>
+    <a href="#" class="category-card"><span class="category-icon">🍳</span><span class="category-name">Cozinha</span></a>
+    <a href="#moda" class="category-card"><span class="category-icon">👗</span><span class="category-name">Moda</span></a>
+    <a href="#esportes" class="category-card"><span class="category-icon">⚽</span><span class="category-name">Esportes</span></a>
+    <a href="#beleza" class="category-card"><span class="category-icon">💄</span><span class="category-name">Beleza</span></a>
+    <a href="#livros" class="category-card"><span class="category-icon">📚</span><span class="category-name">Livros</span></a>
+  </div>
+</section>
+
+<!-- PRODUTOS EM DESTAQUE -->
+<section class="section" id="ofertas" style="background:#fff;">
+  <div class="section-header">
+    <h2>🔥 Ofertas <span>do Dia</span></h2>
+    <a href="https://amzn.to/SEU-LINK" class="see-all">Ver todas →</a>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="product-img">
+        🎧
+        <span class="badge-deal">-35%</span>
+        <span class="badge-prime">Prime</span>
+      </div>
+      <div class="product-info">
+        <span class="product-category">Eletrônicos</span>
+        <p class="product-name">Fone Bluetooth com Cancelamento de Ruído Premium</p>
+        <div><span class="stars">★★★★★</span><span class="reviews-count">(2.847)</span></div>
+        <div class="price-block">
+          <div class="price-original">R$ 549,90</div>
+          <div class="price-current">R$ 357,90</div>
+          <div class="price-installments">12x R$ 29,82 sem juros</div>
+        </div>
+      </div>
+      <a href="https://amzn.to/SEU-LINK-AFILIADO" class="btn-amazon" target="_blank" rel="nofollow sponsored">Ver na Amazon →</a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        ⌚
+        <span class="badge-deal">-28%</span>
+        <span class="badge-prime">Prime</span>
+      </div>
+      <div class="product-info">
+        <span class="product-category">Smartwatch</span>
+        <p class="product-name">Smartwatch com Monitor Cardíaco e GPS Integrado</p>
+        <div><span class="stars">★★★★☆</span><span class="reviews-count">(1.432)</span></div>
+        <div class="price-block">
+          <div class="price-original">R$ 899,99</div>
+          <div class="price-current">R$ 649,99</div>
+          <div class="price-installments">12x R$ 54,16 sem juros</div>
+        </div>
+      </div>
+      <a href="https://amzn.to/SEU-LINK-AFILIADO" class="btn-amazon" target="_blank" rel="nofollow sponsored">Ver na Amazon →</a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        📷
+        <span class="badge-deal">-20%</span>
+      </div>
+      <div class="product-info">
+        <span class="product-category">Fotografia</span>
+        <p class="product-name">Câmera Digital 4K com Estabilização de Imagem</p>
+        <div><span class="stars">★★★★★</span><span class="reviews-count">(876)</span></div>
+        <div class="price-block">
+          <div class="price-original">R$ 1.899,00</div>
+          <div class="price-current">R$ 1.519,00</div>
+          <div class="price-installments">12x R$ 126,58 sem juros</div>
+        </div>
+      </div>
+      <a href="https://amzn.to/SEU-LINK-AFILIADO" class="btn-amazon" target="_blank" rel="nofollow sponsored">Ver na Amazon →</a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        🖥️
+        <span class="badge-deal">-15%</span>
+        <span class="badge-prime">Prime</span>
+      </div>
+      <div class="product-info">
+        <span class="product-category">Informática</span>
+        <p class="product-name">Monitor 27" Full HD IPS com 144Hz para Games</p>
+        <div><span class="stars">★★★★☆</span><span class="reviews-count">(3.201)</span></div>
+        <div class="price-block">
+          <div class="price-original">R$ 1.299,00</div>
+          <div class="price-current">R$ 1.104,15</div>
+          <div class="price-installments">12x R$ 92,01 sem juros</div>
+        </div>
+      </div>
+      <a href="https://amzn.to/SEU-LINK-AFILIADO" class="btn-amazon" target="_blank" rel="nofollow sponsored">Ver na Amazon →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- BANNER PRIME -->
+<div class="banner-strip">
+  <div>
+    <h3>Frete grátis com <span>Amazon Prime</span></h3>
+    <p>Entrega rápida em milhões de produtos. Assine e economize em cada pedido.</p>
+  </div>
+  <a href="https://amzn.to/SEU-LINK-PRIME" class="btn-white" target="_blank" rel="nofollow sponsored">Experimente grátis 30 dias →</a>
+</div>
+
+<!-- ELETRONICOS -->
+<section class="section" id="eletronicos">
+  <div class="section-header">
+    <h2>📱 <span>Eletrônicos</span> em Alta</h2>
+    <a href="https://amzn.to/SEU-LINK" class="see-all">Ver todos →</a>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="product-img">
+        📱
+        <span class="badge-prime">Prime</span>
+      </div>
+      <div class="product-info">
+        <span class="product-category">Smartphone</span>
+        <p class="product-name">Smartphone 5G 256GB Câmera Tripla 108MP</p>
+        <div><span class="stars">★★★★★</span><span class="reviews-count">(5.124)</span></div>
+        <div class="price-block">
+          <div class="price-original">R$ 2.799,00</div>
+          <div class="price-current">R$ 2.199,00</div>
+          <div class="price-installments">12x R$ 183,25 sem juros</div>
+        </div>
+      </div>
+      <a href="https://amzn.to/SEU-LINK-AFILIADO" class="btn-amazon" target="_blank" rel="nofollow sponsored">Ver na Amazon →</a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        🔊
+        <span class="badge-deal">-40%</span>
+        <span class="badge-prime">Prime</span>
+      </div>
+      <div class="product-info">
+        <span class="product-category">Áudio</span>
+        <p class="product-name">Caixa de Som Portátil à Prova d'Água 30W</p>
+        <div><span class="stars">★★★★☆</span><span class="reviews-count">(984)</span></div>
+        <div class="price-block">
+          <div class="price-original">R$ 399,00</div>
+          <div class="price-current">R$ 239,40</div>
+          <div class="price-installments">6x R$ 39,90 sem juros</div>
+        </div>
+      </div>
+      <a href="https://amzn.to/SEU-LINK-AFILIADO" class="btn-amazon" target="_blank" rel="nofollow sponsored">Ver na Amazon →</a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">🎮</div>
+      <div class="product-info">
+        <span class="product-category">Games</span>
+        <p class="product-name">Controle Gamer sem Fio com Vibração e LED RGB</p>
+        <div><span class="stars">★★★★★</span><span class="reviews-count">(2.399)</span></div>
+        <div class="price-block">
+          <div class="price-original">R$ 299,00</div>
+          <div class="price-current">R$ 219,90</div>
+          <div class="price-installments">3x R$ 73,30 sem juros</div>
+        </div>
+      </div>
+      <a href="https://amzn.to/SEU-LINK-AFILIADO" class="btn-amazon" target="_blank" rel="nofollow sponsored">Ver na Amazon →</a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        💡
+        <span class="badge-prime">Prime</span>
+      </div>
+      <div class="product-info">
+        <span class="product-category">Casa Inteligente</span>
+        <p class="product-name">Kit Lâmpadas Smart Wi-Fi RGB com Alexa</p>
+        <div><span class="stars">★★★★☆</span><span class="reviews-count">(1.654)</span></div>
+        <div class="price-block">
+          <div class="price-original">R$ 189,90</div>
+          <div class="price-current">R$ 129,90</div>
+          <div class="price-installments">3x R$ 43,30 sem juros</div>
+        </div>
+      </div>
+      <a href="https://amzn.to/SEU-LINK-AFILIADO" class="btn-amazon" target="_blank" rel="nofollow sponsored">Ver na Amazon →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- DISCLOSURE LEGAL -->
+<div class="disclosure">
+  <strong>Divulgação de afiliado:</strong> MelhoresOfertas.com.br é participante do Programa de Associados da Amazon, um programa de publicidade de afiliados desenvolvido para fornecer um meio de ganhar comissões fazendo a divulgação do Amazon.com.br. Os links neste site são links de afiliado, o que significa que podemos receber uma comissão se você comprar algo após clicar em um link — <strong>sem custo adicional para você</strong>. Os preços e disponibilidade dos produtos são exibidos na data/hora de publicação e estão sujeitos a alterações. O preço exibido no site da Amazon na data da compra é o preço final.
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo">Melhores<span style="color:var(--amazon-orange)">Ofertas</span></a>
+  <p>Seu portal de curadoria de produtos Amazon. Encontramos as melhores ofertas para economizar seu tempo e dinheiro.</p>
+  <p style="font-size:11px; color:#666;">
+    <a href="#">Política de Privacidade</a> · <a href="#">Termos de Uso</a> · <a href="#">Contato</a>
+  </p>
+  <p style="font-size:11px; color:#555; margin-top:16px;">© 2026 MelhoresOfertas · Participante do Programa de Associados Amazon</p>
+</footer>
+
+</body>
+</html>
